@@ -142,10 +142,10 @@ h3{margin:28px 0 0;padding-bottom:6px;border-bottom:3px double var(--fg);font-si
 <div id="tonight"></div>
 <div id="cal" hidden></div>
 <div id="opt" hidden></div>
-<div id="lib" hidden><input id="find" type="search" aria-label="Search" placeholder="Search title or author" oninput="window.list()"><div id="tabs"></div><div class="filters"><select id="fg" aria-label="Tag" onchange="list()"></select><select id="fe" aria-label="Era" onchange="list()"><option value="">All eras</option><option value="Before 1800">Before 1800</option><option value="1800s">1800s</option><option value="1900s">1900s</option><option value="2000s">2000s</option></select><select id="fr" aria-label="Read status" onchange="list()"><option value="">All</option><option value="1">Read</option><option value="0">Unread</option></select></div><div id="list"></div></div>
+<div id="lib" hidden><input id="find" type="search" aria-label="Search" placeholder="Search title or author" oninput="window.list()"><div id="tabs"></div><div class="filters"><select id="fg" aria-label="Tag" onchange="list()"></select><select id="fe" aria-label="Era" onchange="list()"><option value="">All eras</option><option value="Before 1800">Before 1800</option><option value="1800s">1800s</option><option value="1900s">1900s</option><option value="2000s">2000s</option><option>Undated</option></select><select id="fr" aria-label="Read status" onchange="list()"><option value="">All</option><option value="1">Read</option><option value="0">Unread</option></select></div><div id="list"></div></div>
 </main>
 <script>
-const rows=s=>s.trim().split('\n').map(r=>{const[g,t,a,y]=r.split('|');return{g,t,a,y:+y}});
+const rows=s=>s.trim().split('\n').map(r=>{const[g,t,a,y,L]=r.split('|');return{g,t,a,y:+y,L}});
 const LIB={
 e:rows(`Nature and science|Walking|Henry David Thoreau|1862
 Nature and science|A Wind-Storm in the Forests|John Muir|1894
@@ -189,7 +189,138 @@ Culture|A Room of One’s Own|Virginia Woolf|1929
 Culture|In Praise of Idleness|Bertrand Russell|1932
 Literature and art|Tradition and the Individual Talent|T. S. Eliot|1919
 Literature and art|Against Interpretation|Susan Sontag|1964
-Nature and science|Nature|Ralph Waldo Emerson|1836`),
+Nature and science|Nature|Ralph Waldo Emerson|1836
+Literature and art|On Actors and Acting|William Hazlitt|1830|1778–1830
+Literature and art|On Common-place Critics|William Hazlitt|1830|1778–1830
+Literature and art|On Criticism|William Hazlitt|1830|1778–1830
+Philosophy|On Depth and Superficiality|William Hazlitt|1830|1778–1830
+Literature and art|Elia and Geoffrey Crayon|William Hazlitt|1830|1778–1830
+Language|On Familiar Style|William Hazlitt|1830|1778–1830
+Literature and art|A Farewell to Essay Writing|William Hazlitt|1830|1778–1830
+Sociology|On Fashion|William Hazlitt|1830|1778–1830
+Philosophy|On the Fear of Death|William Hazlitt|1830|1778–1830
+Psychology|On Genius and Common Sense|William Hazlitt|1830|1778–1830
+Culture|On Going a Journey|William Hazlitt|1830|1778–1830
+Psychology|On Good-nature|William Hazlitt|1830|1778–1830
+Literature and art|On Gusto|William Hazlitt|1830|1778–1830
+Culture|Hot and Cold|William Hazlitt|1830|1778–1830
+Literature and art|The Indian Jugglers|William Hazlitt|1830|1778–1830
+Philosophy|On Living to One’s Self|William Hazlitt|1830|1778–1830
+Philosophy|On the Love of Life|William Hazlitt|1830|1778–1830
+Literature and art|My First Acquaintance With Poets|William Hazlitt|1830|1778–1830
+Philosophy|On the Past and Future|William Hazlitt|1830|1778–1830
+Psychology|On People With One Idea|William Hazlitt|1830|1778–1830
+Literature and art|On the Periodical Essayists|William Hazlitt|1830|1778–1830
+Culture|Of Persons One Would Wish to Have Seen|William Hazlitt|1830|1778–1830
+Literature and art|On the Pleasure of Painting|William Hazlitt|1830|1778–1830
+Culture|On a Sun-dial|William Hazlitt|1830|1778–1830
+Philosophy|On Thought and Action|William Hazlitt|1830|1778–1830
+Psychology|Why Distant Objects Please|William Hazlitt|1830|1778–1830
+Sociology|On Will-making|William Hazlitt|1830|1778–1830
+Language|On the Difference Between Writing and Speaking|William Hazlitt|1830|1778–1830
+Culture|All Fool’s Day|Charles Lamb|1834|1775–1834
+Sociology|A Bachelor’s Complaint of the Behaviour of Married People|Charles Lamb|1834|1775–1834
+Culture|A Chapter on Ears|Charles Lamb|1834|1775–1834
+Sociology|A Complaint of the Decay of Beggars in the Metropolis|Charles Lamb|1834|1775–1834
+Literature and art|Detached Thoughts on Books and Reading|Charles Lamb|1834|1775–1834
+Psychology|Dream Children: A Reverie|Charles Lamb|1834|1775–1834
+Culture|Edax on Appetite|Charles Lamb|1834|1775–1834
+Language|The Genteel Style in Writing|Charles Lamb|1834|1775–1834
+Culture|Grace Before Meat|Charles Lamb|1834|1775–1834
+Culture|The Londoner|Charles Lamb|1834|1775–1834
+Culture|Mackery End, in Hertfordshire|Charles Lamb|1834|1775–1834
+Sociology|Modern Gallantry|Charles Lamb|1834|1775–1834
+Culture|Mrs. Battle’s Opinions on Whist|Charles Lamb|1834|1775–1834
+Philosophy|New Year’s Eve|Charles Lamb|1834|1775–1834
+Sociology|The Old and New Schoolmaster|Charles Lamb|1834|1775–1834
+Literature and art|On Some of the Old Actors|Charles Lamb|1834|1775–1834
+Culture|Oxford in the Vacation|Charles Lamb|1834|1775–1834
+Culture|Popular Fallacies|Charles Lamb|1834|1775–1834
+Culture|A Quaker’s Meeting|Charles Lamb|1834|1775–1834
+Psychology|Sanity of True Genius|Charles Lamb|1834|1775–1834
+Culture|The South-sea House|Charles Lamb|1834|1775–1834
+Sociology|The Two Races of Men|Charles Lamb|1834|1775–1834
+Culture|Valentine’s Day|Charles Lamb|1834|1775–1834
+Language|Anima Pellegrina!|Alice Meynell|0|1847–1922
+Nature and science|The Colour of Life|Alice Meynell|0|1847–1922
+Language|Composure|Alice Meynell|0|1847–1922
+Nature and science|The Horizon|Alice Meynell|0|1847–1922
+Culture|The Hours of Sleep|Alice Meynell|0|1847–1922
+Philosophy|The Illusion of Historic Time|Alice Meynell|0|1847–1922
+Culture|Laughter|Alice Meynell|0|1847–1922
+Literature and art|The Plaid|Alice Meynell|0|1847–1922
+Nature and science|Rain|Alice Meynell|0|1847–1922
+Philosophy|The Rhythm of Life|Alice Meynell|0|1847–1922
+Nature and science|Rushes and Reeds|Alice Meynell|0|1847–1922
+Literature and art|The Sea Wall|Alice Meynell|0|1847–1922
+Nature and science|Shadows|Alice Meynell|0|1847–1922
+Sociology|Solitude|Alice Meynell|0|1847–1922
+Culture|The Spirit of Place|Alice Meynell|0|1847–1922
+Nature and science|The Sun|Alice Meynell|0|1847–1922
+Literature and art|Symmetry and Incident|Alice Meynell|0|1847–1922
+Culture|The Tow Path|Alice Meynell|0|1847–1922
+Psychology|The Unready|Alice Meynell|0|1847–1922
+Culture|Unstable Equilibrium|Alice Meynell|0|1847–1922
+Culture|Wells|Alice Meynell|0|1847–1922
+Sociology|A Woman in Grey|Alice Meynell|0|1847–1922
+Culture|Bruce: A Short Study of a Great Life|A. A. Milne|1956|1882–1956
+Culture|The Charm of Golf|A. A. Milne|1956|1882–1956
+Culture|The Cupboard|A. A. Milne|1956|1882–1956
+Culture|On Going Into a House|A. A. Milne|1956|1882–1956
+Culture|Goldfish|A. A. Milne|1956|1882–1956
+Literature and art|My Library|A. A. Milne|1956|1882–1956
+Culture|The Old Order Changes|A. A. Milne|1956|1882–1956
+Literature and art|The Pleasure of Writing|A. A. Milne|1956|1882–1956
+Culture|Smoking As a Fine Art|A. A. Milne|1956|1882–1956
+Culture|Thoughts on Thermometers|A. A. Milne|1956|1882–1956
+Culture|The University Boat Race|A. A. Milne|1956|1882–1956
+Nature and science|A Word for Autumn|A. A. Milne|1956|1882–1956
+Philosophy|Against Idleness|Michel de Montaigne|1592|1533–1592
+Philosophy|All Things Have Their Season|Michel de Montaigne|1592|1533–1592
+Psychology|Of Anger|Michel de Montaigne|1592|1533–1592
+Politics|Of the Battle of Dreux|Michel de Montaigne|1592|1533–1592
+Politics|The Ceremony of the Interview of Princes|Michel de Montaigne|1592|1533–1592
+Culture|Of Coaches|Michel de Montaigne|1592|1533–1592
+Philosophy|Of Constancy|Michel de Montaigne|1592|1533–1592
+Psychology|Cowardice, the Mother of Cruelty|Michel de Montaigne|1592|1533–1592
+Sociology|Of the Custom of Wearing Clothes|Michel de Montaigne|1592|1533–1592
+Sociology|Of the Education of Children|Michel de Montaigne|1592|1533–1592
+Philosophy|Of Experience|Michel de Montaigne|1592|1533–1592
+Psychology|Of the Force of Imagination|Michel de Montaigne|1592|1533–1592
+Politics|That the Hour of Parley is Dangerous|Michel de Montaigne|1592|1533–1592
+Psychology|Of the Inconstancy of Our Actions|Michel de Montaigne|1592|1533–1592
+Psychology|Of Liars|Michel de Montaigne|1592|1533–1592
+Philosophy|Of a Monstrous Child|Michel de Montaigne|1592|1533–1592
+Philosophy|Of Not Communicating One’s Honour|Michel de Montaigne|1592|1533–1592
+Psychology|Not to Counterfeit Being Sick|Michel de Montaigne|1592|1533–1592
+Politics|Of One Defect in Our Government|Michel de Montaigne|1592|1533–1592
+Culture|Of the Parsimony of the Ancients|Michel de Montaigne|1592|1533–1592
+Sociology|Of Pedantry|Michel de Montaigne|1592|1533–1592
+Culture|Of Posting|Michel de Montaigne|1592|1533–1592
+Philosophy|Of Prayers|Michel de Montaigne|1592|1533–1592
+Politics|Of the Punishment of Cowardice|Michel de Montaigne|1592|1533–1592
+Language|Of Quick or Slow Speech|Michel de Montaigne|1592|1533–1592
+Philosophy|Of Repentance|Michel de Montaigne|1592|1533–1592
+Politics|Of the Roman Grandeur|Michel de Montaigne|1592|1533–1592
+Philosophy|Of a Saying of Caesar|Michel de Montaigne|1592|1533–1592
+Culture|Of Sleep|Michel de Montaigne|1592|1533–1592
+Culture|Of Smells|Michel de Montaigne|1592|1533–1592
+Politics|Of Sumptuary Laws|Michel de Montaigne|1592|1533–1592
+Philosophy|That a Man is Soberly to Judge of the Divine Ordinances|Michel de Montaigne|1592|1533–1592
+Politics|That Men Are Justly Punished for Being Obstinate in the Defence of a Fort|Michel de Montaigne|1592|1533–1592
+Philosophy|That Men by Various Ways Arrive at the Same End|Michel de Montaigne|1592|1533–1592
+Philosophy|That Men Should Not Judge of Our Happiness Till After Our Death|Michel de Montaigne|1592|1533–1592
+Psychology|That Our Mind Hinders Itself|Michel de Montaigne|1592|1533–1592
+Philosophy|That the Intention is Judge of Our Actions|Michel de Montaigne|1592|1533–1592
+Sociology|That the Profit of One Man is the Damage of Another|Michel de Montaigne|1592|1533–1592
+Psychology|That the Soul Expends Its Passions Upon False Objects|Michel de Montaigne|1592|1533–1592
+Philosophy|That We Are to Avoid Pleasures, Even at the Expense of Life|Michel de Montaigne|1592|1533–1592
+Psychology|That We Laugh and Cry for the Same Thing|Michel de Montaigne|1592|1533–1592
+Culture|Of Thumbs|Michel de Montaigne|1592|1533–1592
+Culture|Tomorrow’s a New Day|Michel de Montaigne|1592|1533–1592
+Philosophy|Use Makes Perfect|Michel de Montaigne|1592|1533–1592
+Language|Of the Vanity of Words|Michel de Montaigne|1592|1533–1592
+Philosophy|That We Taste Nothing Pure|Michel de Montaigne|1592|1533–1592`),
 s:rows(`Eerie|The Tell-Tale Heart|Edgar Allan Poe|1843
 Eerie|The Yellow Wallpaper|Charlotte Perkins Gilman|1892
 Eerie|The Monkey’s Paw|W. W. Jacobs|1902
@@ -219,7 +350,26 @@ Tender|The Lady with the Dog|Anton Chekhov|1899
 Tender|The Nightingale and the Rose|Oscar Wilde|1888
 Tender|The Last Leaf|O. Henry|1907
 Tense|The Cask of Amontillado|Edgar Allan Poe|1846
-Tense|To Build a Fire|Jack London|1908`),
+Tense|To Build a Fire|Jack London|1908
+Strange|The Queen of Spades|Alexander Pushkin|1834
+Strange|The Cloak|Nikolai Gogol|1834
+Tender|The District Doctor|Ivan Turgenev|0
+Tender|The Christmas Tree and the Wedding|Fyodor Dostoyevsky|0
+Tender|God Sees the Truth, but Waits|Leo Tolstoy|0
+Funny|How a Muzhik Fed Two Officials|Mikhail Saltykov|0
+Strange|The Shades, a Phantasy|Vladimir Korolenko|0
+Tense|The Signal|Vsevolod Garshin|0
+Funny|The Darling|Anton Chekhov|0
+Tense|The Bet|Anton Chekhov|0
+Tender|Vanka|Anton Chekhov|0
+Eerie|Hide and Seek|Fyodor Sologub|0
+Funny|Dethroned|I. N. Potapenko|0
+Tender|The Servant|S. T. Semyonov|0
+Tender|One Autumn Night|Maxim Gorky|0
+Tender|Her Lover|Maxim Gorky|0
+Eerie|Lazarus|Leonid Andreyev|0
+Tense|The Revolutionist|Mikhail Artsybashev|0
+Tense|The Outrage|Alexander Kuprin|0`),
 p:rows(`Quiet|The Lake Isle of Innisfree|W. B. Yeats|1890
 Quiet|“Hope” is the thing with feathers|Emily Dickinson|1891
 Quiet|Stopping by Woods on a Snowy Evening|Robert Frost|1923
@@ -261,9 +411,10 @@ Love|Bright Star|John Keats|1838`)};
 const ORIG={"Of Idleness": ["fr", "De l’oisiveté"], "Existentialism Is a Humanism": ["fr", "L’existentialisme est un humanisme"], "The Uncanny": ["de", "Das Unheimliche"], "The Metropolis and Mental Life": ["de", "Die Großstädte und das Geistesleben"], "The Circular Ruins": ["es", "Las ruinas circulares"], "The Library of Babel": ["es", "La biblioteca de Babel"], "The Garden of Forking Paths": ["es", "El jardín de senderos que se bifurcan"], "Funes the Memorious": ["es", "Funes el memorioso"], "The Aleph": ["es", "El Aleph"], "Misery": ["ru", "Тоска"], "The Sail": ["ru", "Парус"], "A Cloud in Trousers": ["ru", "Облако в штанах"], "I Loved You": ["ru", "Я вас любил"], "Night, Street, Lamp, Drugstore": ["ru", "Ночь, улица, фонарь, аптека"], "Lot’s Wife": ["ru", "Лотова жена"], "Silentium!": ["la", "Silentium!"], "Drinking Wine, No. 5": ["zh-Hant", "飲酒·其五"], "Deer Park": ["zh-Hant", "鹿柴"], "Quiet Night Thought": ["zh-Hant", "靜夜思"], "Prelude to Water Melody": ["zh-Hant", "水調歌頭"], "Saying Goodbye to Cambridge Again": ["zh-Hant", "再別康橋"], "Spring View": ["zh-Hant", "春望"]};
 Object.assign(ORIG,{"What Is Enlightenment?": ["de", "Was ist Aufklärung?"], "The Nose": ["ru", "Нос"], "A Hunger Artist": ["de", "Ein Hungerkünstler"], "A Country Doctor": ["de", "Ein Landarzt"], "The Death of a Government Clerk": ["ru", "Смерть чиновника"], "A Chameleon": ["ru", "Хамелеон"], "The Lady with the Dog": ["ru", "Дама с собачкой"], "I Go Out on the Road Alone": ["ru", "Выхожу один я на дорогу"], "The Demons": ["ru", "Бесы"], "The Prophet": ["ru", "Пророк"]});
 const RU={"Walking": "Прогулки", "A Wind-Storm in the Forests": "Буря в лесу", "The Death of the Moth": "Смерть мотылька", "A Modest Proposal": "Скромное предложение", "Civil Disobedience": "О гражданском неповиновении", "Of Our Spiritual Strivings": "О наших духовных исканиях", "A Dissertation upon Roast Pig": "Рассуждение о жареном поросёнке", "On the Pleasure of Hating": "Об удовольствии ненавидеть", "On Running After One’s Hat": "О погоне за собственной шляпой", "Of Idleness": "О праздности", "Self-Reliance": "Доверие к себе", "The Will to Believe": "Воля к вере", "The Philosophy of Composition": "Философия творчества", "The Decay of Lying": "Упадок лжи", "Politics and the English Language": "Политика и английский язык", "On a Piece of Chalk": "О куске мела", "Habit": "Привычка", "The Metropolis and Mental Life": "Большие города и духовная жизнь", "On the Decay of the Art of Lying": "Об упадке искусства лжи", "On the Ignorance of the Learned": "О невежестве учёных", "Existentialism Is a Humanism": "Экзистенциализм — это гуманизм", "Famine, Affluence, and Morality": "Голод, изобилие и мораль", "What Is It Like to Be a Bat?": "Каково быть летучей мышью?", "The Uncanny": "Жуткое", "The Perils of Obedience": "Опасности подчинения", "The Man Who Mistook His Wife for a Hat": "Человек, который принял жену за шляпу", "Why Bother?": "Зачем беспокоиться?", "Consider the Lobster": "Посмотрите на омара", "Pain Won’t Kill You": "Боль вас не убьёт", "The Tell-Tale Heart": "Сердце-обличитель", "The Yellow Wallpaper": "Жёлтые обои", "The Monkey’s Paw": "Обезьянья лапка", "The Celebrated Jumping Frog of Calaveras County": "Знаменитая скачущая лягушка из Калавераса", "The Ransom of Red Chief": "Вождь краснокожих", "The Open Window": "Открытое окно", "Misery": "Тоска", "The Happy Prince": "Счастливый принц", "The Gift of the Magi": "Дары волхвов", "An Occurrence at Owl Creek Bridge": "Случай на мосту через Совиный ручей", "The Most Dangerous Game": "Самая опасная дичь", "The Circular Ruins": "В кругу развалин", "The Library of Babel": "Вавилонская библиотека", "The Garden of Forking Paths": "Сад расходящихся тропок", "Funes the Memorious": "Фунес, чудо памяти", "The Aleph": "Алеф", "The Lake Isle of Innisfree": "Остров Иннисфри", "“Hope” is the thing with feathers": "«Надежда» — штучка с перьями", "Stopping by Woods on a Snowy Evening": "Остановившись у леса снежным вечером", "Kubla Khan": "Кубла Хан", "The Raven": "Ворон", "The Listeners": "Слушатели", "Ozymandias": "Озимандия", "Ulysses": "Улисс", "Invictus": "Непокорённый", "Sonnet 18": "Сонет 18", "She Walks in Beauty": "Она идёт во всей красе", "How Do I Love Thee?": "Как я тебя люблю?", "Drinking Wine, No. 5": "За вином (№ 5)", "Deer Park": "Оленья засека", "Quiet Night Thought": "Думы тихой ночью", "Silentium!": "Silentium!", "The Sail": "Парус", "A Cloud in Trousers": "Облако в штанах", "I Loved You": "Я вас любил", "Prelude to Water Melody": "На мотив «Шуйдяо гэтоу»", "Saying Goodbye to Cambridge Again": "Снова прощаюсь с Кембриджем", "Night, Street, Lamp, Drugstore": "Ночь, улица, фонарь, аптека", "Spring View": "Весенний пейзаж", "Lot’s Wife": "Лотова жена", "Of Studies": "О занятиях науками", "Of Truth": "Об истине", "That to Philosophize Is to Learn to Die": "О том, что философствовать — это значит учиться умирать", "Of Cannibals": "О каннибалах", "What Is Enlightenment?": "Ответ на вопрос: что такое Просвещение?", "Circles": "Круги", "A Free Man’s Worship": "Поклонение свободного человека", "Shooting an Elephant": "Как я стрелял в слона", "Why I Write": "Почему я пишу", "A Room of One’s Own": "Своя комната", "In Praise of Idleness": "Похвала праздности", "Tradition and the Individual Talent": "Традиция и индивидуальный талант", "Against Interpretation": "Против интерпретации", "Nature": "Природа", "The Fall of the House of Usher": "Падение дома Ашеров", "The Masque of the Red Death": "Маска Красной смерти", "The Nose": "Нос", "Bartleby, the Scrivener": "Писец Бартлби", "A Hunger Artist": "Голодарь", "A Country Doctor": "Сельский врач", "The Canterville Ghost": "Кентервильское привидение", "The Death of a Government Clerk": "Смерть чиновника", "A Chameleon": "Хамелеон", "The Lady with the Dog": "Дама с собачкой", "The Nightingale and the Rose": "Соловей и роза", "The Last Leaf": "Последний лист", "The Cask of Amontillado": "Бочонок амонтильядо", "To Build a Fire": "Костёр", "Ode to a Nightingale": "Ода соловью", "To Autumn": "К осени", "I Wandered Lonely as a Cloud": "Нарциссы", "I Go Out on the Road Alone": "Выхожу один я на дорогу", "The Tyger": "Тигр", "The Second Coming": "Второе пришествие", "The Demons": "Бесы", "If—": "Если", "The Prophet": "Пророк", "O Captain! My Captain!": "О капитан! Мой капитан!", "A Red, Red Rose": "Любовь, как роза", "Annabel Lee": "Аннабель Ли", "Sonnet 116": "Сонет 116", "Bright Star": "Яркая звезда"};
-const alt=x=>{const v=x&&(opt.t==='+ Russian'?['ru',RU[x.t]]:opt.t==='+ Original'&&ORIG[x.t]);return v&&v[1]!==x.t?`<span class="alt" role="button" tabindex="0" lang="${v[0]}">${v[1]}</span>`:''};
+const alt=x=>{const v=x&&(opt.t==='+ Russian'?['ru',RU[x.t]]:opt.t==='+ Original'&&ORIG[x.t]);return v&&v[1]&&v[1]!==x.t?`<span class="alt" role="button" tabindex="0" lang="${v[0]}">${v[1]}</span>`:''};
 const NAME={e:'Essay',s:'Short story',p:'Poem'};
-const era=x=>x.y<1800?'Before 1800':x.y<1900?'1800s':x.y<2000?'1900s':'2000s';
+const when=x=>x.L?'Author lived '+x.L:x.y||'Date not in source';
+const era=x=>!x.y?'Undated':x.y<1800?'Before 1800':x.y<1900?'1800s':x.y<2000?'1900s':'2000s';
 let log={};try{log=JSON.parse(localStorage.getItem('n3'))||{}}catch(e){}
 const save=()=>{try{localStorage.setItem('n3',JSON.stringify(log))}catch(e){}};
 const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -303,7 +454,7 @@ $('date').textContent=new Date().toLocaleDateString('en-US',{weekday:'short',mon
 const d=log[shown]||{};
 $('count').textContent=Object.values(d).filter(v=>v.done).length+' of 3 read';
 $('tonight').innerHTML=Object.keys(NAME).map(k=>{const v=d[k],x=v&&find(k,v.t);
-return `<section class="card"><h2>${NAME[k]}</h2><p class="call"><span>No. ${x?String(LIB[k].indexOf(x)+1).padStart(3,'0'):'---'}</span><span>${x?x.g:'Undrawn'}</span></p><div class="rule"><p class="reel" id="r${k}">${x?x.t:'—'}</p>${alt(x)}<p class="by">${x?x.a:'Spin to draw tonight’s '+NAME[k].toLowerCase()+'.'}</p>${x?`<p class="meta">${x.y} / ${link(x)}</p>`:'<p class="meta">&nbsp;</p>'}</div><div class="act">`+
+return `<section class="card"><h2>${NAME[k]}</h2><p class="call"><span>No. ${x?String(LIB[k].indexOf(x)+1).padStart(3,'0'):'---'}</span><span>${x?x.g:'Undrawn'}</span></p><div class="rule"><p class="reel" id="r${k}">${x?x.t:'—'}</p>${alt(x)}<p class="by">${x?x.a:'Spin to draw tonight’s '+NAME[k].toLowerCase()+'.'}</p>${x?`<p class="meta">${when(x)} / ${link(x)}</p>`:'<p class="meta">&nbsp;</p>'}</div><div class="act">`+
 (x?`<button aria-pressed="${v.done}" onclick="tick('${k}',${!v.done})">${v.done?'Undo':'Mark as read'}</button>${v.done?'<span class="stamp">Read<br>'+shown+'</span>':`<button onclick="spin('${k}')">Spin again</button>`}`:`<button class="p" onclick="spin('${k}')">Spin</button>`)+'</div></section>'}).join('')}
 function tick(k,on,day){if(busy)return draw();log[day||shown][k].done=on;save();draw()}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!busy)draw()});
@@ -335,7 +486,7 @@ paint();chrome_();
 function types(k){cur=k;$('tabs').innerHTML=Object.keys(NAME).map(t=>`<button aria-pressed="${t===k}" onclick="types('${t}')">${t==='s'?'Stories':NAME[t]+'s'}</button>`).join('');
 $('fg').innerHTML='<option value="">All tags</option>'+[...new Set(LIB[k].map(x=>x.g))].sort().map(g=>`<option value="${g}">${g}</option>`).join('');list()}
 function list(){const read=Object.values(log).map(v=>v[cur]&&v[cur].done&&v[cur].t);
-$('list').innerHTML=LIB[cur].map((x,i)=>({...x,n:i+1})).filter(x=>(!$('fg').value||x.g===$('fg').value)&&(!$('fe').value||era(x)===$('fe').value)&&(!$('fr').value||read.includes(x.t)===($('fr').value==='1'))&&(!$('find').value.trim()||norm([x.t,x.a,RU[x.t],ORIG[x.t]&&ORIG[x.t][1]].join(' ')).includes(norm($('find').value.trim())))).map(x=>`<details name="row"><summary><i class="${read.includes(x.t)?'r':''}"></i><span>${String(x.n).padStart(3,'0')}</span><span>${x.t}<small class="au">${x.a}</small></span></summary><div>${alt(x)}${x.y} / ${x.g}<br>${link(x)}</div></details>`).join('')||'<p style="padding:10px">Nothing matches these filters.</p>'}
+$('list').innerHTML=LIB[cur].map((x,i)=>({...x,n:i+1})).filter(x=>(!$('fg').value||x.g===$('fg').value)&&(!$('fe').value||era(x)===$('fe').value)&&(!$('fr').value||read.includes(x.t)===($('fr').value==='1'))&&(!$('find').value.trim()||norm([x.t,x.a,RU[x.t],ORIG[x.t]&&ORIG[x.t][1]].join(' ')).includes(norm($('find').value.trim())))).map(x=>`<details name="row"><summary><i class="${read.includes(x.t)?'r':''}"></i><span>${String(x.n).padStart(3,'0')}</span><span>${x.t}<small class="au">${x.a}</small></span></summary><div>${alt(x)}${when(x)} / ${x.g}<br>${link(x)}</div></details>`).join('')||'<p style="padding:10px">Nothing matches these filters.</p>'}
 types('e');view(0);draw();
 function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),1600)}
 function copy(e){const a=e.target.closest('.alt');if(!a)return;e.preventDefault();e.stopPropagation();
