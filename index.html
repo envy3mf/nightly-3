@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<title>Nightly Three</title>
+<meta name="claude:search" content="A black-and-white nightly reading picker for the Ray Bradbury challenge. Spin to draw an essay, a short story and a poem, tick each off when read, and browse the whole tagged library.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&display=swap">
+<style>
+:root{--bg:#e6e6e6;--card:#f2f2f0;--fg:#111;--mut:#6b6b6b;--line:#b8bcc0;--or:#ee5f27;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#111;--card:#1c1c1c;--fg:#eee;--mut:#999;--line:#444;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#111;--card:#1c1c1c;--fg:#eee;--mut:#999;--line:#444;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 "DM Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}[hidden]{display:none}main{max-width:30rem;margin:auto;padding:18px 16px}
+h1{font-size:13px;font-weight:500;text-transform:uppercase;margin:0 0 14px}h2,p{margin:0}a{color:inherit}
+nav,#tabs{display:flex;gap:3px}
+button,select{font:inherit;font-size:12px;text-transform:uppercase;color:var(--fg);background:var(--card);border:1px solid var(--fg);border-radius:3px;padding:8px 10px}
+[aria-pressed=true],button.p{background:var(--fg);color:var(--bg)}
+.card{background:var(--card);border:1px solid var(--fg);border-top:10px solid var(--or);margin:18px 6px 0 0;box-shadow:2px 2px 0 var(--card),3px 3px 0 var(--fg),5px 5px 0 var(--card),6px 6px 0 var(--fg)}
+.card>*{padding:0 12px;min-height:28px;border-bottom:1px solid var(--line);line-height:28px}
+.card h2{font-size:11px;font-weight:400;text-transform:uppercase;color:var(--mut);border-color:var(--or)}
+.reel{font-size:17px;font-weight:500}.card .act{display:flex;gap:6px;align-items:center;padding:8px 12px;border:0}
+.stamp{margin-left:auto;color:var(--or);border:2px solid var(--or);padding:0 8px;transform:rotate(-8deg);text-transform:uppercase;line-height:24px}
+#lib{margin-top:16px}#tabs button{border-radius:6px 6px 0 0;border-bottom:0;flex:1}
+.filters{display:flex;gap:6px;padding:8px;background:var(--or)}.filters select{flex:1;min-width:0}
+#list{background:var(--card);border:1px solid var(--fg)}
+summary{display:grid;grid-template-columns:14px 34px 1fr;gap:8px;padding:6px 8px;border-bottom:1px solid var(--line);text-transform:uppercase;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}details[open] summary{color:var(--or)}
+details div{padding:6px 10px 8px 64px;border-bottom:1px solid var(--or);color:var(--mut)}
+summary i{width:8px;height:8px;border-radius:9px;background:var(--line);margin-top:6px}summary i.r{background:var(--fg)}
+body{-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+main{padding:20px 16px 100px}
+header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid var(--fg);padding-bottom:10px}
+h1{margin:0;font:600 24px/1.1 "Inter Tight",system-ui,sans-serif;text-transform:none;letter-spacing:-.02em}
+header p{font-size:11px;color:var(--mut);text-transform:uppercase;text-align:right}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:2;gap:8px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--fg)}
+nav button{flex:1;max-width:15rem;margin:auto}
+button,select{min-height:44px;border-radius:6px}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+.card{margin:16px 0 0;border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 1px 3px #0002}
+.card{border-top:4px solid var(--or)}
+.card>*{padding:0 16px;border:0;line-height:1.5;min-height:0}
+.card h2{padding-top:12px;letter-spacing:.06em}
+.card .reel{padding-top:6px;font:600 21px/1.25 "Inter Tight",system-ui,sans-serif;letter-spacing:-.01em;min-height:58px}
+.card .meta{color:var(--mut);font-size:12px}
+.card .act{gap:8px;padding:12px 16px 14px;margin-top:12px;border-top:1px solid var(--line)}
+.stamp{line-height:24px}
+#tabs button{border-color:var(--line)}#tabs button[aria-pressed=true]{border-color:var(--fg)}
+.filters{background:var(--card);border:1px solid var(--line);border-top:2px solid var(--fg)}
+#list{border:1px solid var(--line);border-top:0;border-radius:0 0 10px 10px;overflow:hidden}
+summary{padding:12px 10px;text-transform:none}
+h1,.card .reel{font-family:"DM Mono",ui-monospace,monospace;font-weight:500;text-transform:uppercase;letter-spacing:0}
+h1{font-size:20px}header{border-bottom:3px double var(--fg)}
+button,select{border-radius:2px;border-color:var(--fg)}
+nav button,.card button{box-shadow:0 3px 0 var(--fg)}button:active{transform:translateY(3px);box-shadow:none!important}
+.card{position:relative;overflow:visible;margin:46px 8px 0 0;border:1.5px solid var(--fg);border-radius:0 8px 4px 4px;box-shadow:3px 3px 0 var(--card),4.5px 4.5px 0 var(--fg),7.5px 7.5px 0 var(--card),9px 9px 0 var(--fg)}
+.card h2{position:absolute;bottom:100%;left:-1.5px;height:28px;padding:0 18px;line-height:28px;font-size:12px;font-weight:500;color:#111;background:var(--or);border:1.5px solid var(--fg);border-bottom:0;border-radius:8px 8px 0 0}
+.card:nth-child(2) h2{left:28%}.card:nth-child(3) h2{left:auto;right:-1.5px}
+.card>.call{display:flex;justify-content:space-between;padding-top:8px;padding-bottom:6px;font-size:11px;color:var(--mut);border-bottom:2px solid var(--or)}
+.card>.rule{background:repeating-linear-gradient(transparent 0 27px,var(--line) 27px 28px);line-height:28px;padding-bottom:0}
+.card .reel{font-size:18px;line-height:28px;min-height:56px;padding-top:0}.card .meta{font-size:12px}
+.card .act{border-top:0;margin:0;padding:16px 16px 6px}
+.card::after{content:"";display:block;width:14px;height:14px;margin:6px auto 10px;padding:0;min-height:0;border-radius:50%;background:var(--bg);border:1.5px solid var(--fg)}
+.stamp{font-size:11px;line-height:1.3;text-align:center;border:3px double var(--or);padding:2px 10px}
+#tabs button{border-color:var(--fg)}#tabs button[aria-pressed=true]{background:var(--or);color:#111}
+.filters{background:var(--or);border:1.5px solid var(--fg)}
+#list{border:1.5px solid var(--fg);border-radius:0;box-shadow:3px 3px 0 var(--card),4.5px 4.5px 0 var(--fg);margin-right:5px}
+summary{text-transform:uppercase}
+.card:nth-child(3) h2{right:18px}
+.card>.ghost{position:absolute;inset:0;padding:0;margin:0;background:var(--card);border:1.5px solid var(--fg);border-top:6px solid var(--or);border-radius:4px;pointer-events:none;z-index:1}
+button,select{border:1.5px solid var(--fg);border-radius:3px}
+nav button,.card button,.sw button{box-shadow:3px 3px 0 var(--fg);font-weight:500;letter-spacing:.08em}
+button:active{transform:translate(3px,3px)}button:disabled{opacity:.4}
+button.p,.card button[aria-pressed=false],nav button[aria-pressed=true],.sw button[aria-pressed=true]{background:var(--or);color:#111}
+.card button[aria-pressed=true]{background:var(--card);color:var(--fg)}
+.lab{margin:22px 0 10px;text-transform:uppercase}.sw{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sw i{display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-2px;border:1px solid var(--fg)}
+.card{box-shadow:none;border-width:2px;margin-right:12px;margin-bottom:12px}
+.card::before,.card::after{content:"";display:block;position:absolute;inset:-2px;width:auto;height:auto;margin:0;padding:0;border:2px solid var(--fg);border-radius:0 8px 4px 4px;background:var(--card);z-index:-1;pointer-events:none}
+.card::before{transform:translate(5px,5px)}.card::after{transform:translate(10px,10px);z-index:-2}
+.card .act{padding-bottom:16px}.card h2,button,select{border-width:2px}.card h2{left:-2px}
+nav{gap:8px}nav button{padding:8px 4px;margin:0}#no{flex:0 0 48px;display:grid;place-items:center}
+#tabs button{border-width:2px;border-bottom:0;border-radius:8px 8px 0 0}
+.filters{display:grid;grid-template-columns:repeat(3,1fr);border:2px solid var(--fg)}.filters select{width:100%;margin:0;padding:6px 2px}
+#list{border:2px solid var(--fg);border-top:0;border-radius:0 0 8px 8px;box-shadow:none;margin:0;overflow:hidden}
+.wall{margin-top:28px;border:2px solid var(--fg);border-radius:8px;background:var(--card);position:relative}
+.wall::before,.wall::after{content:"";position:absolute;top:-12px;left:22%;width:8px;height:22px;border:2px solid var(--fg);border-radius:6px;background:var(--bg)}.wall::after{left:auto;right:22%}
+.mon{display:flex;align-items:center;justify-content:space-between;padding:16px 10px 10px;background:var(--or);color:#111;border-bottom:2px solid var(--fg);border-radius:6px 6px 0 0;text-transform:uppercase}
+.mon button{width:44px;margin:0;font-size:20px;line-height:1}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;background:var(--line);border-radius:0 0 6px 6px;overflow:hidden}
+.grid>*{background:var(--card);min-height:46px;padding:4px 6px;font-style:normal;font-size:12px}
+.grid em{min-height:0;text-align:center;color:var(--mut)}
+.grid .full,.key .full{background:var(--or);color:#111}.grid .part,.key .part{background:var(--line)}
+.grid .now,.key .now{box-shadow:inset 0 0 0 3px var(--or)}.grid .full.now{box-shadow:inset 0 0 0 3px var(--or),inset 0 0 0 5px var(--card)}
+.key{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:14px;font-size:12px}.key s{width:14px;height:14px;border:1px solid var(--line);margin-left:8px}
+:root[data-sharp] *,:root[data-sharp] *::before,:root[data-sharp] *::after{border-radius:0!important}
+.alt{display:block;text-transform:none;font-size:13px;line-height:1.45;color:var(--mut);letter-spacing:0}
+.card .rule>.alt{font-size:14px;line-height:28px;padding:0}
+</style></head>
+<body><main>
+<header><h1>Nightly Three</h1><p><span id="date"></span><br><span id="count"></span></p></header>
+<nav><button id="nt" onclick="view(0)">Tonight</button><button id="nl" onclick="view(1)">Library</button><button id="nc" onclick="view(2)">Calendar</button><button id="no" onclick="view(3)" aria-label="Options"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3.5"/><circle cx="12" cy="12" r="7.5"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4M4.2 4.2 7 7M17 17l2.8 2.8M19.8 4.2 17 7M7 17l-2.8 2.8"/></svg></button></nav>
+<div id="tonight"></div>
+<div id="cal" hidden></div>
+<div id="opt" hidden></div>
+<div id="lib" hidden><div id="tabs"></div><div class="filters"><select id="fg" aria-label="Tag" onchange="list()"></select><select id="fe" aria-label="Era" onchange="list()"><option value="">All eras</option><option>Before 1800</option><option>1800s</option><option>1900s</option><option>2000s</option></select><select id="fr" aria-label="Read status" onchange="list()"><option value="">All</option><option value="1">Read</option><option value="0">Unread</option></select></div><div id="list"></div></div>
+</main>
+<script>
+const rows=s=>s.trim().split('\n').map(r=>{const[g,t,a,y]=r.split('|');return{g,t,a,y:+y}});
+const LIB={
+e:rows(`Nature and science|Walking|Henry David Thoreau|1862
+Nature and science|A Wind-Storm in the Forests|John Muir|1894
+Philosophy|The Death of the Moth|Virginia Woolf|1942
+Politics|A Modest Proposal|Jonathan Swift|1729
+Politics|Civil Disobedience|Henry David Thoreau|1849
+Sociology|Of Our Spiritual Strivings|W. E. B. Du Bois|1903
+Culture|A Dissertation upon Roast Pig|Charles Lamb|1822
+Psychology|On the Pleasure of Hating|William Hazlitt|1826
+Philosophy|On Running After One’s Hat|G. K. Chesterton|1908
+Psychology|Of Idleness|Michel de Montaigne|1580
+Philosophy|Self-Reliance|Ralph Waldo Emerson|1841
+Philosophy|The Will to Believe|William James|1896
+Literature and art|The Philosophy of Composition|Edgar Allan Poe|1846
+Literature and art|The Decay of Lying|Oscar Wilde|1889
+Language|Politics and the English Language|George Orwell|1946
+Nature and science|On a Piece of Chalk|Thomas Henry Huxley|1868
+Psychology|Habit|William James|1890
+Sociology|The Metropolis and Mental Life|Georg Simmel|1903
+Culture|On the Decay of the Art of Lying|Mark Twain|1880
+Culture|On the Ignorance of the Learned|William Hazlitt|1821
+Philosophy|Existentialism Is a Humanism|Jean-Paul Sartre|1946
+Philosophy|Famine, Affluence, and Morality|Peter Singer|1972
+Philosophy|What Is It Like to Be a Bat?|Thomas Nagel|1974
+Psychology|The Uncanny|Sigmund Freud|1919
+Psychology|The Perils of Obedience|Stanley Milgram|1973
+Psychology|The Man Who Mistook His Wife for a Hat|Oliver Sacks|1983
+Literature and art|Why Bother?|Jonathan Franzen|1996
+Culture|Consider the Lobster|David Foster Wallace|2004
+Culture|Pain Won’t Kill You|Jonathan Franzen|2011`),
+s:rows(`Eerie|The Tell-Tale Heart|Edgar Allan Poe|1843
+Eerie|The Yellow Wallpaper|Charlotte Perkins Gilman|1892
+Eerie|The Monkey’s Paw|W. W. Jacobs|1902
+Funny|The Celebrated Jumping Frog of Calaveras County|Mark Twain|1865
+Funny|The Ransom of Red Chief|O. Henry|1907
+Funny|The Open Window|Saki|1914
+Tender|Misery|Anton Chekhov|1886
+Tender|The Happy Prince|Oscar Wilde|1888
+Tender|The Gift of the Magi|O. Henry|1905
+Tense|An Occurrence at Owl Creek Bridge|Ambrose Bierce|1890
+Tense|The Most Dangerous Game|Richard Connell|1924
+Strange|The Circular Ruins|Jorge Luis Borges|1940
+Strange|The Library of Babel|Jorge Luis Borges|1941
+Strange|The Garden of Forking Paths|Jorge Luis Borges|1941
+Strange|Funes the Memorious|Jorge Luis Borges|1942
+Strange|The Aleph|Jorge Luis Borges|1945`),
+p:rows(`Quiet|The Lake Isle of Innisfree|W. B. Yeats|1890
+Quiet|“Hope” is the thing with feathers|Emily Dickinson|1891
+Quiet|Stopping by Woods on a Snowy Evening|Robert Frost|1923
+Eerie|Kubla Khan|Samuel Taylor Coleridge|1816
+Eerie|The Raven|Edgar Allan Poe|1845
+Eerie|The Listeners|Walter de la Mare|1912
+Bold|Ozymandias|Percy Bysshe Shelley|1818
+Bold|Ulysses|Alfred, Lord Tennyson|1842
+Bold|Invictus|William Ernest Henley|1888
+Love|Sonnet 18|William Shakespeare|1609
+Love|She Walks in Beauty|Lord Byron|1815
+Love|How Do I Love Thee?|Elizabeth Barrett Browning|1850
+Quiet|Drinking Wine, No. 5|Tao Yuanming|417
+Quiet|Deer Park|Wang Wei|740
+Quiet|Quiet Night Thought|Li Bai|726
+Quiet|Silentium!|Fyodor Tyutchev|1830
+Bold|The Sail|Mikhail Lermontov|1832
+Bold|A Cloud in Trousers|Vladimir Mayakovsky|1915
+Love|I Loved You|Alexander Pushkin|1830
+Love|Prelude to Water Melody|Su Shi|1076
+Love|Saying Goodbye to Cambridge Again|Xu Zhimo|1928
+Eerie|Night, Street, Lamp, Drugstore|Alexander Blok|1912
+Eerie|Spring View|Du Fu|757
+Eerie|Lot’s Wife|Anna Akhmatova|1924`)};
+const RU={"Walking": "Прогулки", "A Wind-Storm in the Forests": "Буря в лесу", "The Death of the Moth": "Смерть мотылька", "A Modest Proposal": "Скромное предложение", "Civil Disobedience": "О гражданском неповиновении", "Of Our Spiritual Strivings": "О наших духовных исканиях", "A Dissertation upon Roast Pig": "Рассуждение о жареном поросёнке", "On the Pleasure of Hating": "Об удовольствии ненавидеть", "On Running After One’s Hat": "О погоне за собственной шляпой", "Of Idleness": "О праздности", "Self-Reliance": "Доверие к себе", "The Will to Believe": "Воля к вере", "The Philosophy of Composition": "Философия творчества", "The Decay of Lying": "Упадок лжи", "Politics and the English Language": "Политика и английский язык", "On a Piece of Chalk": "О куске мела", "Habit": "Привычка", "The Metropolis and Mental Life": "Большие города и духовная жизнь", "On the Decay of the Art of Lying": "Об упадке искусства лжи", "On the Ignorance of the Learned": "О невежестве учёных", "Existentialism Is a Humanism": "Экзистенциализм — это гуманизм", "Famine, Affluence, and Morality": "Голод, изобилие и мораль", "What Is It Like to Be a Bat?": "Каково быть летучей мышью?", "The Uncanny": "Жуткое", "The Perils of Obedience": "Опасности подчинения", "The Man Who Mistook His Wife for a Hat": "Человек, который принял жену за шляпу", "Why Bother?": "Зачем беспокоиться?", "Consider the Lobster": "Посмотрите на омара", "Pain Won’t Kill You": "Боль вас не убьёт", "The Tell-Tale Heart": "Сердце-обличитель", "The Yellow Wallpaper": "Жёлтые обои", "The Monkey’s Paw": "Обезьянья лапка", "The Celebrated Jumping Frog of Calaveras County": "Знаменитая скачущая лягушка из Калавераса", "The Ransom of Red Chief": "Вождь краснокожих", "The Open Window": "Открытое окно", "Misery": "Тоска", "The Happy Prince": "Счастливый принц", "The Gift of the Magi": "Дары волхвов", "An Occurrence at Owl Creek Bridge": "Случай на мосту через Совиный ручей", "The Most Dangerous Game": "Самая опасная дичь", "The Circular Ruins": "В кругу развалин", "The Library of Babel": "Вавилонская библиотека", "The Garden of Forking Paths": "Сад расходящихся тропок", "Funes the Memorious": "Фунес, чудо памяти", "The Aleph": "Алеф", "The Lake Isle of Innisfree": "Остров Иннисфри", "“Hope” is the thing with feathers": "«Надежда» — штучка с перьями", "Stopping by Woods on a Snowy Evening": "Остановившись у леса снежным вечером", "Kubla Khan": "Кубла Хан", "The Raven": "Ворон", "The Listeners": "Слушатели", "Ozymandias": "Озимандия", "Ulysses": "Улисс", "Invictus": "Непокорённый", "Sonnet 18": "Сонет 18", "She Walks in Beauty": "Она идёт во всей красе", "How Do I Love Thee?": "Как я тебя люблю?", "Drinking Wine, No. 5": "За вином (№ 5)", "Deer Park": "Оленья засека", "Quiet Night Thought": "Думы тихой ночью", "Silentium!": "Silentium!", "The Sail": "Парус", "A Cloud in Trousers": "Облако в штанах", "I Loved You": "Я вас любил", "Prelude to Water Melody": "На мотив «Шуйдяо гэтоу»", "Saying Goodbye to Cambridge Again": "Снова прощаюсь с Кембриджем", "Night, Street, Lamp, Drugstore": "Ночь, улица, фонарь, аптека", "Spring View": "Весенний пейзаж", "Lot’s Wife": "Лотова жена"},ORIG={"Of Idleness": ["fr", "De l’oisiveté"], "Existentialism Is a Humanism": ["fr", "L’existentialisme est un humanisme"], "The Uncanny": ["de", "Das Unheimliche"], "The Metropolis and Mental Life": ["de", "Die Großstädte und das Geistesleben"], "The Circular Ruins": ["es", "Las ruinas circulares"], "The Library of Babel": ["es", "La biblioteca de Babel"], "The Garden of Forking Paths": ["es", "El jardín de senderos que se bifurcan"], "Funes the Memorious": ["es", "Funes el memorioso"], "The Aleph": ["es", "El Aleph"], "Misery": ["ru", "Тоска"], "The Sail": ["ru", "Парус"], "A Cloud in Trousers": ["ru", "Облако в штанах"], "I Loved You": ["ru", "Я вас любил"], "Night, Street, Lamp, Drugstore": ["ru", "Ночь, улица, фонарь, аптека"], "Lot’s Wife": ["ru", "Лотова жена"], "Silentium!": ["la", "Silentium!"], "Drinking Wine, No. 5": ["zh-Hant", "飲酒·其五"], "Deer Park": ["zh-Hant", "鹿柴"], "Quiet Night Thought": ["zh-Hant", "靜夜思"], "Prelude to Water Melody": ["zh-Hant", "水調歌頭"], "Saying Goodbye to Cambridge Again": ["zh-Hant", "再別康橋"], "Spring View": ["zh-Hant", "春望"]};
+const alt=x=>{if(!x)return '';const v=opt.t==='+ Russian'?['ru',RU[x.t]]:opt.t==='+ Original'?ORIG[x.t]:null;return v&&v[1]!==x.t?`<span class="alt" lang="${v[0]}">${v[1]}</span>`:''};
+const NAME={e:'Essay',s:'Short story',p:'Poem'};
+const era=x=>x.y<1800?'Before 1800':x.y<1900?'1800s':x.y<2000?'1900s':'2000s';
+let log={};try{log=JSON.parse(localStorage.getItem('n3'))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem('n3',JSON.stringify(log))}catch(e){}};
+const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const find=(k,t)=>LIB[k].find(x=>x.t===t);
+const link=x=>`<a target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent(x.t+' '+x.a)}">Find online</a>`;
+const one=a=>a[Math.random()*a.length|0];
+const $=id=>document.getElementById(id);
+let busy=false,shown=key(new Date());
+function reel(el,opts,final,card){return new Promise(done=>{
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent=final;return done()}
+let i=0;const step=()=>{const last=++i>=10;el.textContent=last?final:opts[i%opts.length];
+const g=document.createElement('div');g.className='ghost';card.append(g);const s=i%2?1:-1;
+g.animate([{transform:'none'},{transform:`translate(${s*34}px,-38px) rotate(${s*7}deg)`,opacity:0}],{duration:280,easing:'ease-out'}).onfinish=()=>g.remove();
+if(last)setTimeout(done,350);else setTimeout(step,70+i*i*2)};step()})}
+async function spin(k){
+if(busy)return;busy=true;
+const day=shown,d=log[day]||{};
+const used=Object.values(log).map(v=>v[k]&&v[k].t);
+let pool=LIB[k].filter(x=>!used.includes(x.t));
+if(!pool.length)pool=LIB[k].filter(x=>!d[k]||x.t!==d[k].t);
+const pick=one(pool),title=$('r'+k),card=title.closest('.card'),q=s=>card.querySelector(s);
+const tag=q('.call span:last-child'),meta=q('.meta');
+card.querySelectorAll('button').forEach(b=>b.disabled=true);q('.stamp')?.remove();q('.alt')?.remove();
+title.textContent='…';q('.by').textContent='…';meta.textContent='…';q('.call span').textContent='No. ---';
+await reel(tag,[...new Set(pool.map(x=>x.g))],pick.g,card);
+let left=pool.filter(x=>x.g===pick.g);
+if(k==='e'){await reel(meta,[...new Set(left.map(era))],era(pick),card);left=left.filter(x=>era(x)===era(pick))}
+await reel(title,(left.length>1?left:pool).map(x=>x.t),pick.t,card);
+d[k]={t:pick.t,done:false};log[day]=d;save();busy=false;draw()}
+function draw(){
+shown=key(new Date());
+$('date').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
+const d=log[shown]||{};
+$('count').textContent=Object.values(d).filter(v=>v.done).length+' of 3 read';
+$('tonight').innerHTML=Object.keys(NAME).map(k=>{const v=d[k],x=v&&find(k,v.t);
+return `<section class="card"><h2>${NAME[k]}</h2><p class="call"><span>No. ${x?String(LIB[k].indexOf(x)+1).padStart(3,'0'):'---'}</span><span>${x?x.g:'Undrawn'}</span></p><div class="rule"><p class="reel" id="r${k}">${x?x.t:'—'}</p>${alt(x)}<p class="by">${x?x.a:'Spin to draw tonight’s '+NAME[k].toLowerCase()+'.'}</p>${x?`<p class="meta">${x.y} / ${link(x)}</p>`:'<p class="meta">&nbsp;</p>'}</div><div class="act">`+
+(x?`<button aria-pressed="${v.done}" onclick="tick('${k}',${!v.done})">${v.done?'Undo':'Mark as read'}</button>${v.done?'<span class="stamp">Read<br>'+shown+'</span>':`<button onclick="spin('${k}')">Spin again</button>`}`:`<button class="p" onclick="spin('${k}')">Spin</button>`)+'</div></section>'}).join('')}
+function tick(k,on,day){if(busy)return draw();log[day||shown][k].done=on;save();draw()}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!busy)draw()});
+let cur='e';
+function view(n){if(busy)return;['tonight','lib','cal','opt'].forEach((id,i)=>$(id).hidden=i!==n);['nt','nl','nc','no'].forEach((id,i)=>$(id).setAttribute('aria-pressed',i===n));if(n===1)list();if(n===2)calendar();if(n===3)options()}
+const ACC={Orange:'#ee5f27',Red:'#f0605a',Yellow:'#f2b90c',Green:'#4cb87a',Blue:'#5a9df0',Pink:'#ee82b0'};
+const BASE={Auto:null,Grey:['#e6e6e6','#f2f2f0','#111','#666','#b8bcc0'],Cream:['#e9e0c9','#f6efdc','#1d1a14','#6b6250','#c4b99c'],Mint:['#d5e2da','#e8f1eb','#10201a','#50655b','#a9bfb2'],Night:['#111','#1c1c1c','#eee','#999','#444'],Navy:['#10182b','#19233b','#e8ecf5','#96a0b8','#384668']};
+let opt={a:'Orange',b:'Auto',c:'Round',t:'English'};try{Object.assign(opt,JSON.parse(localStorage.getItem('n3opt')))}catch(e){}
+function paint(){document.documentElement.toggleAttribute('data-sharp',opt.c==='Sharp');const s=document.documentElement.style;s.setProperty('--or',ACC[opt.a]||ACC.Orange);['--bg','--card','--fg','--mut','--line'].forEach((v,i)=>BASE[opt.b]?s.setProperty(v,BASE[opt.b][i]):s.removeProperty(v))}
+function setOpt(k,v){opt[k]=v;try{localStorage.setItem('n3opt',JSON.stringify(opt))}catch(e){}paint();options();draw()}
+function options(){const grp=(title,k,set,col)=>`<p class="lab">${title}</p><div class="sw">`+Object.keys(set).map(n=>`<button aria-pressed="${opt[k]===n}" onclick="setOpt('${k}','${n}')"><i style="background:${col(n)}"></i>${n}</button>`).join('')+'</div>';
+$('opt').innerHTML=grp('Highlight','a',ACC,n=>ACC[n])+grp('Corners','c',{Round:1,Sharp:1},n=>'var(--card)')+grp('Titles','t',{'English':1,'+ Russian':1,'+ Original':1},n=>'var(--card)')+grp('Base','b',BASE,n=>BASE[n]?BASE[n][0]:'linear-gradient(90deg,#e6e6e6 50%,#111 50%)')}
+let month=new Date();month.setDate(1);
+function turn(n){month.setMonth(month.getMonth()+n);calendar()}
+function calendar(){const y=month.getFullYear(),m=month.getMonth(),lead=new Date(y,m,1).getDay(),len=new Date(y,m+1,0).getDate(),today=key(new Date());
+let c='<i></i>'.repeat(lead);
+for(let n=1;n<=len;n++){const k=key(new Date(y,m,n)),done=Object.values(log[k]||{}).filter(v=>v.done).length;
+c+=`<span class="${done===3?'full':done?'part':''} ${k===today?'now':''}" aria-label="${k}: ${done} of 3 read">${n}</span>`}
+c+='<i></i>'.repeat((7-(lead+len)%7)%7);
+$('cal').innerHTML=`<div class="wall"><div class="mon"><button onclick="turn(-1)" aria-label="Previous month">‹</button><b>${month.toLocaleDateString(undefined,{month:'long',year:'numeric'})}</b><button onclick="turn(1)" aria-label="Next month">›</button></div><div class="grid">${[...'SMTWTFS'].map(d=>`<em>${d}</em>`).join('')}${c}</div></div><p class="key"><s class="full"></s>All three <s class="part"></s>One or two <s class="now"></s>Today</p>`}
+paint();
+function types(k){cur=k;$('tabs').innerHTML=Object.keys(NAME).map(t=>`<button aria-pressed="${t===k}" onclick="types('${t}')">${t==='s'?'Stories':NAME[t]+'s'}</button>`).join('');
+$('fg').innerHTML='<option value="">All tags</option>'+[...new Set(LIB[k].map(x=>x.g))].sort().map(g=>`<option>${g}</option>`).join('');list()}
+function list(){const read=Object.values(log).map(v=>v[cur]&&v[cur].done&&v[cur].t);
+$('list').innerHTML=LIB[cur].map((x,i)=>({...x,n:i+1})).filter(x=>(!$('fg').value||x.g===$('fg').value)&&(!$('fe').value||era(x)===$('fe').value)&&(!$('fr').value||read.includes(x.t)===($('fr').value==='1'))).map(x=>`<details name="row"><summary><i class="${read.includes(x.t)?'r':''}"></i><span>${String(x.n).padStart(3,'0')}</span><span>${x.t}${alt(x)}</span></summary><div>${x.a}<br>${x.y} / ${x.g}<br>${link(x)}</div></details>`).join('')||'<p style="padding:10px">Nothing matches these filters.</p>'}
+types('e');view(0);draw();
+</script></body></html>
