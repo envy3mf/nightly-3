@@ -2,7 +2,10 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
-<title>Nightly Three</title>
+<meta name="apple-mobile-web-app-title" content="Nocturne-3">
+<meta name="theme-color" content="#e6e6e6">
+<meta name="theme-color" content="#e6e6e6">
+<title>Nocturne-3</title>
 <meta name="claude:search" content="A black-and-white nightly reading picker for the Ray Bradbury challenge. Spin to draw an essay, a short story and a poem, tick each off when read, and browse the whole tagged library.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&display=swap">
@@ -96,14 +99,50 @@ nav{gap:8px}nav button{padding:8px 4px;margin:0}#no{flex:0 0 48px;display:grid;p
 :root[data-sharp] *,:root[data-sharp] *::before,:root[data-sharp] *::after{border-radius:0!important}
 .alt{display:block;text-transform:none;font-size:13px;line-height:1.45;color:var(--mut);letter-spacing:0}
 .card .rule>.alt{font-size:14px;line-height:28px;padding:0}
+.alt{cursor:copy;text-decoration:underline dotted}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:5;background:var(--fg);color:var(--bg);padding:8px 14px;white-space:nowrap}
+#find,#bk{display:block;width:100%;font:16px "DM Mono",ui-monospace,monospace;color:var(--fg);background:var(--card);border:2px solid var(--fg);border-radius:6px;padding:10px;margin:8px 0}
+#find{margin:8px 0 0}#bk{height:90px;margin-top:14px}
+.card .act{flex-wrap:wrap}
+#find{margin:16px 0 14px}
+#tabs{gap:6px}#tabs button{margin:0;min-height:44px}
+.filters{gap:6px;padding:8px}
+.filters select{appearance:none;-webkit-appearance:none;color:var(--fg);background:var(--card) linear-gradient(45deg,transparent 50%,currentColor 50%) right 11px center/5px 5px no-repeat;padding:6px 20px 6px 8px;text-overflow:ellipsis;min-width:0}
+.filters select{background-image:linear-gradient(45deg,transparent 50%,var(--fg) 50%),linear-gradient(-45deg,transparent 50%,var(--fg) 50%);background-position:right 11px center,right 6px center;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+#tabs button,#tabs button[aria-pressed=true],.card h2{position:relative;z-index:0;border:0;border-radius:0;box-shadow:none;background:none;--fill:var(--card)}
+#tabs button[aria-pressed=true]{--fill:var(--or);color:#111;margin-bottom:-2px;padding-bottom:2px}
+#tabs button:active{transform:none}#tabs button:focus-visible{text-decoration:underline;outline:0}
+#tabs{gap:3px;padding:0 10px;margin:0;align-items:flex-end;position:relative;z-index:1}#tabs button{margin-left:0;margin-right:0;padding-left:8px;padding-right:8px;min-width:0}
+.card h2{position:absolute;--fill:var(--or);color:#111;padding:0 26px;height:30px;line-height:32px}
+.card:nth-child(1) h2{left:8px}
+#tabs button{height:32px;min-height:0;padding-top:0;padding-bottom:0}#tabs button[aria-pressed=true]{height:34px;padding-bottom:2px}
+#tabs button svg,.card h2 svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;z-index:-1;fill:var(--fill);stroke:var(--fg);stroke-width:2;stroke-linejoin:round;pointer-events:none}
+.au{display:block;text-transform:none;font-size:12px}
+.card,.card::before,.card::after{border-radius:8px}
+.filters{border-radius:8px 8px 0 0}
+#tabs button svg,.card h2 svg{clip-path:inset(-4px -8px 0 -8px)}
+html,body{background-color:var(--bg);}
+html{min-height:100%}
+html{background:var(--bg)}body{background:transparent;min-height:100vh}
+html{background:var(--bg);}
+body{background:transparent;;min-height:100%}
+.card.rolling>.call,.card.rolling>.rule,.card.rolling>.act{visibility:hidden}
+html{background:var(--bg)}
+body{overflow-x:clip}
+body::before{content:"";position:fixed;left:0;right:0;top:-100vh;bottom:-100vh;background:var(--bg);z-index:-5;pointer-events:none}
+.card>.ghost{display:grid;place-items:center;text-align:center;padding:12px;font-size:17px;line-height:1.4;text-transform:uppercase;overflow:hidden;border:2px solid var(--fg);border-top:10px solid var(--or);border-radius:8px;box-shadow:0 4px 10px #0004}
+:root[data-sharp] .card>.ghost{border-radius:0}
+.card.rolling>.call,.card.rolling>.rule,.card.rolling>.act{visibility:hidden}
+h3{margin:28px 0 0;padding-bottom:6px;border-bottom:3px double var(--fg);font-size:17px;font-weight:500;text-transform:uppercase}h3:first-child{margin-top:18px}
+.lab{font-size:12px;color:var(--mut);margin-top:16px}
 </style></head>
 <body><main>
-<header><h1>Nightly Three</h1><p><span id="date"></span><br><span id="count"></span></p></header>
+<header><h1>Nocturne-3</h1><p><span id="date"></span><br><span id="count"></span></p></header>
 <nav><button id="nt" onclick="view(0)">Tonight</button><button id="nl" onclick="view(1)">Library</button><button id="nc" onclick="view(2)">Calendar</button><button id="no" onclick="view(3)" aria-label="Options"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3.5"/><circle cx="12" cy="12" r="7.5"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4M4.2 4.2 7 7M17 17l2.8 2.8M19.8 4.2 17 7M7 17l-2.8 2.8"/></svg></button></nav>
 <div id="tonight"></div>
 <div id="cal" hidden></div>
 <div id="opt" hidden></div>
-<div id="lib" hidden><div id="tabs"></div><div class="filters"><select id="fg" aria-label="Tag" onchange="list()"></select><select id="fe" aria-label="Era" onchange="list()"><option value="">All eras</option><option>Before 1800</option><option>1800s</option><option>1900s</option><option>2000s</option></select><select id="fr" aria-label="Read status" onchange="list()"><option value="">All</option><option value="1">Read</option><option value="0">Unread</option></select></div><div id="list"></div></div>
+<div id="lib" hidden><input id="find" type="search" aria-label="Search" placeholder="Search title or author" oninput="window.list()"><div id="tabs"></div><div class="filters"><select id="fg" aria-label="Tag" onchange="list()"></select><select id="fe" aria-label="Era" onchange="list()"><option value="">All eras</option><option value="Before 1800">Before 1800</option><option value="1800s">1800s</option><option value="1900s">1900s</option><option value="2000s">2000s</option></select><select id="fr" aria-label="Read status" onchange="list()"><option value="">All</option><option value="1">Read</option><option value="0">Unread</option></select></div><div id="list"></div></div>
 </main>
 <script>
 const rows=s=>s.trim().split('\n').map(r=>{const[g,t,a,y]=r.split('|');return{g,t,a,y:+y}});
@@ -136,7 +175,21 @@ Psychology|The Perils of Obedience|Stanley Milgram|1973
 Psychology|The Man Who Mistook His Wife for a Hat|Oliver Sacks|1983
 Literature and art|Why Bother?|Jonathan Franzen|1996
 Culture|Consider the Lobster|David Foster Wallace|2004
-Culture|Pain Won’t Kill You|Jonathan Franzen|2011`),
+Culture|Pain Won’t Kill You|Jonathan Franzen|2011
+Philosophy|Of Studies|Francis Bacon|1625
+Philosophy|Of Truth|Francis Bacon|1625
+Philosophy|That to Philosophize Is to Learn to Die|Michel de Montaigne|1580
+Philosophy|Of Cannibals|Michel de Montaigne|1580
+Philosophy|What Is Enlightenment?|Immanuel Kant|1784
+Philosophy|Circles|Ralph Waldo Emerson|1841
+Philosophy|A Free Man’s Worship|Bertrand Russell|1903
+Politics|Shooting an Elephant|George Orwell|1936
+Politics|Why I Write|George Orwell|1946
+Culture|A Room of One’s Own|Virginia Woolf|1929
+Culture|In Praise of Idleness|Bertrand Russell|1932
+Literature and art|Tradition and the Individual Talent|T. S. Eliot|1919
+Literature and art|Against Interpretation|Susan Sontag|1964
+Nature and science|Nature|Ralph Waldo Emerson|1836`),
 s:rows(`Eerie|The Tell-Tale Heart|Edgar Allan Poe|1843
 Eerie|The Yellow Wallpaper|Charlotte Perkins Gilman|1892
 Eerie|The Monkey’s Paw|W. W. Jacobs|1902
@@ -152,7 +205,21 @@ Strange|The Circular Ruins|Jorge Luis Borges|1940
 Strange|The Library of Babel|Jorge Luis Borges|1941
 Strange|The Garden of Forking Paths|Jorge Luis Borges|1941
 Strange|Funes the Memorious|Jorge Luis Borges|1942
-Strange|The Aleph|Jorge Luis Borges|1945`),
+Strange|The Aleph|Jorge Luis Borges|1945
+Eerie|The Fall of the House of Usher|Edgar Allan Poe|1839
+Eerie|The Masque of the Red Death|Edgar Allan Poe|1842
+Strange|The Nose|Nikolai Gogol|1836
+Strange|Bartleby, the Scrivener|Herman Melville|1853
+Strange|A Hunger Artist|Franz Kafka|1922
+Strange|A Country Doctor|Franz Kafka|1919
+Funny|The Canterville Ghost|Oscar Wilde|1887
+Funny|The Death of a Government Clerk|Anton Chekhov|1883
+Funny|A Chameleon|Anton Chekhov|1884
+Tender|The Lady with the Dog|Anton Chekhov|1899
+Tender|The Nightingale and the Rose|Oscar Wilde|1888
+Tender|The Last Leaf|O. Henry|1907
+Tense|The Cask of Amontillado|Edgar Allan Poe|1846
+Tense|To Build a Fire|Jack London|1908`),
 p:rows(`Quiet|The Lake Isle of Innisfree|W. B. Yeats|1890
 Quiet|“Hope” is the thing with feathers|Emily Dickinson|1891
 Quiet|Stopping by Woods on a Snowy Evening|Robert Frost|1923
@@ -176,9 +243,25 @@ Love|Prelude to Water Melody|Su Shi|1076
 Love|Saying Goodbye to Cambridge Again|Xu Zhimo|1928
 Eerie|Night, Street, Lamp, Drugstore|Alexander Blok|1912
 Eerie|Spring View|Du Fu|757
-Eerie|Lot’s Wife|Anna Akhmatova|1924`)};
-const RU={"Walking": "Прогулки", "A Wind-Storm in the Forests": "Буря в лесу", "The Death of the Moth": "Смерть мотылька", "A Modest Proposal": "Скромное предложение", "Civil Disobedience": "О гражданском неповиновении", "Of Our Spiritual Strivings": "О наших духовных исканиях", "A Dissertation upon Roast Pig": "Рассуждение о жареном поросёнке", "On the Pleasure of Hating": "Об удовольствии ненавидеть", "On Running After One’s Hat": "О погоне за собственной шляпой", "Of Idleness": "О праздности", "Self-Reliance": "Доверие к себе", "The Will to Believe": "Воля к вере", "The Philosophy of Composition": "Философия творчества", "The Decay of Lying": "Упадок лжи", "Politics and the English Language": "Политика и английский язык", "On a Piece of Chalk": "О куске мела", "Habit": "Привычка", "The Metropolis and Mental Life": "Большие города и духовная жизнь", "On the Decay of the Art of Lying": "Об упадке искусства лжи", "On the Ignorance of the Learned": "О невежестве учёных", "Existentialism Is a Humanism": "Экзистенциализм — это гуманизм", "Famine, Affluence, and Morality": "Голод, изобилие и мораль", "What Is It Like to Be a Bat?": "Каково быть летучей мышью?", "The Uncanny": "Жуткое", "The Perils of Obedience": "Опасности подчинения", "The Man Who Mistook His Wife for a Hat": "Человек, который принял жену за шляпу", "Why Bother?": "Зачем беспокоиться?", "Consider the Lobster": "Посмотрите на омара", "Pain Won’t Kill You": "Боль вас не убьёт", "The Tell-Tale Heart": "Сердце-обличитель", "The Yellow Wallpaper": "Жёлтые обои", "The Monkey’s Paw": "Обезьянья лапка", "The Celebrated Jumping Frog of Calaveras County": "Знаменитая скачущая лягушка из Калавераса", "The Ransom of Red Chief": "Вождь краснокожих", "The Open Window": "Открытое окно", "Misery": "Тоска", "The Happy Prince": "Счастливый принц", "The Gift of the Magi": "Дары волхвов", "An Occurrence at Owl Creek Bridge": "Случай на мосту через Совиный ручей", "The Most Dangerous Game": "Самая опасная дичь", "The Circular Ruins": "В кругу развалин", "The Library of Babel": "Вавилонская библиотека", "The Garden of Forking Paths": "Сад расходящихся тропок", "Funes the Memorious": "Фунес, чудо памяти", "The Aleph": "Алеф", "The Lake Isle of Innisfree": "Остров Иннисфри", "“Hope” is the thing with feathers": "«Надежда» — штучка с перьями", "Stopping by Woods on a Snowy Evening": "Остановившись у леса снежным вечером", "Kubla Khan": "Кубла Хан", "The Raven": "Ворон", "The Listeners": "Слушатели", "Ozymandias": "Озимандия", "Ulysses": "Улисс", "Invictus": "Непокорённый", "Sonnet 18": "Сонет 18", "She Walks in Beauty": "Она идёт во всей красе", "How Do I Love Thee?": "Как я тебя люблю?", "Drinking Wine, No. 5": "За вином (№ 5)", "Deer Park": "Оленья засека", "Quiet Night Thought": "Думы тихой ночью", "Silentium!": "Silentium!", "The Sail": "Парус", "A Cloud in Trousers": "Облако в штанах", "I Loved You": "Я вас любил", "Prelude to Water Melody": "На мотив «Шуйдяо гэтоу»", "Saying Goodbye to Cambridge Again": "Снова прощаюсь с Кембриджем", "Night, Street, Lamp, Drugstore": "Ночь, улица, фонарь, аптека", "Spring View": "Весенний пейзаж", "Lot’s Wife": "Лотова жена"},ORIG={"Of Idleness": ["fr", "De l’oisiveté"], "Existentialism Is a Humanism": ["fr", "L’existentialisme est un humanisme"], "The Uncanny": ["de", "Das Unheimliche"], "The Metropolis and Mental Life": ["de", "Die Großstädte und das Geistesleben"], "The Circular Ruins": ["es", "Las ruinas circulares"], "The Library of Babel": ["es", "La biblioteca de Babel"], "The Garden of Forking Paths": ["es", "El jardín de senderos que se bifurcan"], "Funes the Memorious": ["es", "Funes el memorioso"], "The Aleph": ["es", "El Aleph"], "Misery": ["ru", "Тоска"], "The Sail": ["ru", "Парус"], "A Cloud in Trousers": ["ru", "Облако в штанах"], "I Loved You": ["ru", "Я вас любил"], "Night, Street, Lamp, Drugstore": ["ru", "Ночь, улица, фонарь, аптека"], "Lot’s Wife": ["ru", "Лотова жена"], "Silentium!": ["la", "Silentium!"], "Drinking Wine, No. 5": ["zh-Hant", "飲酒·其五"], "Deer Park": ["zh-Hant", "鹿柴"], "Quiet Night Thought": ["zh-Hant", "靜夜思"], "Prelude to Water Melody": ["zh-Hant", "水調歌頭"], "Saying Goodbye to Cambridge Again": ["zh-Hant", "再別康橋"], "Spring View": ["zh-Hant", "春望"]};
-const alt=x=>{if(!x)return '';const v=opt.t==='+ Russian'?['ru',RU[x.t]]:opt.t==='+ Original'?ORIG[x.t]:null;return v&&v[1]!==x.t?`<span class="alt" lang="${v[0]}">${v[1]}</span>`:''};
+Eerie|Lot’s Wife|Anna Akhmatova|1924
+Quiet|Ode to a Nightingale|John Keats|1819
+Quiet|To Autumn|John Keats|1820
+Quiet|I Wandered Lonely as a Cloud|William Wordsworth|1807
+Quiet|I Go Out on the Road Alone|Mikhail Lermontov|1841
+Eerie|The Tyger|William Blake|1794
+Eerie|The Second Coming|W. B. Yeats|1920
+Eerie|The Demons|Alexander Pushkin|1830
+Bold|If—|Rudyard Kipling|1910
+Bold|The Prophet|Alexander Pushkin|1826
+Bold|O Captain! My Captain!|Walt Whitman|1865
+Love|A Red, Red Rose|Robert Burns|1794
+Love|Annabel Lee|Edgar Allan Poe|1849
+Love|Sonnet 116|William Shakespeare|1609
+Love|Bright Star|John Keats|1838`)};
+const ORIG={"Of Idleness": ["fr", "De l’oisiveté"], "Existentialism Is a Humanism": ["fr", "L’existentialisme est un humanisme"], "The Uncanny": ["de", "Das Unheimliche"], "The Metropolis and Mental Life": ["de", "Die Großstädte und das Geistesleben"], "The Circular Ruins": ["es", "Las ruinas circulares"], "The Library of Babel": ["es", "La biblioteca de Babel"], "The Garden of Forking Paths": ["es", "El jardín de senderos que se bifurcan"], "Funes the Memorious": ["es", "Funes el memorioso"], "The Aleph": ["es", "El Aleph"], "Misery": ["ru", "Тоска"], "The Sail": ["ru", "Парус"], "A Cloud in Trousers": ["ru", "Облако в штанах"], "I Loved You": ["ru", "Я вас любил"], "Night, Street, Lamp, Drugstore": ["ru", "Ночь, улица, фонарь, аптека"], "Lot’s Wife": ["ru", "Лотова жена"], "Silentium!": ["la", "Silentium!"], "Drinking Wine, No. 5": ["zh-Hant", "飲酒·其五"], "Deer Park": ["zh-Hant", "鹿柴"], "Quiet Night Thought": ["zh-Hant", "靜夜思"], "Prelude to Water Melody": ["zh-Hant", "水調歌頭"], "Saying Goodbye to Cambridge Again": ["zh-Hant", "再別康橋"], "Spring View": ["zh-Hant", "春望"]};
+Object.assign(ORIG,{"What Is Enlightenment?": ["de", "Was ist Aufklärung?"], "The Nose": ["ru", "Нос"], "A Hunger Artist": ["de", "Ein Hungerkünstler"], "A Country Doctor": ["de", "Ein Landarzt"], "The Death of a Government Clerk": ["ru", "Смерть чиновника"], "A Chameleon": ["ru", "Хамелеон"], "The Lady with the Dog": ["ru", "Дама с собачкой"], "I Go Out on the Road Alone": ["ru", "Выхожу один я на дорогу"], "The Demons": ["ru", "Бесы"], "The Prophet": ["ru", "Пророк"]});
+const RU={"Walking": "Прогулки", "A Wind-Storm in the Forests": "Буря в лесу", "The Death of the Moth": "Смерть мотылька", "A Modest Proposal": "Скромное предложение", "Civil Disobedience": "О гражданском неповиновении", "Of Our Spiritual Strivings": "О наших духовных исканиях", "A Dissertation upon Roast Pig": "Рассуждение о жареном поросёнке", "On the Pleasure of Hating": "Об удовольствии ненавидеть", "On Running After One’s Hat": "О погоне за собственной шляпой", "Of Idleness": "О праздности", "Self-Reliance": "Доверие к себе", "The Will to Believe": "Воля к вере", "The Philosophy of Composition": "Философия творчества", "The Decay of Lying": "Упадок лжи", "Politics and the English Language": "Политика и английский язык", "On a Piece of Chalk": "О куске мела", "Habit": "Привычка", "The Metropolis and Mental Life": "Большие города и духовная жизнь", "On the Decay of the Art of Lying": "Об упадке искусства лжи", "On the Ignorance of the Learned": "О невежестве учёных", "Existentialism Is a Humanism": "Экзистенциализм — это гуманизм", "Famine, Affluence, and Morality": "Голод, изобилие и мораль", "What Is It Like to Be a Bat?": "Каково быть летучей мышью?", "The Uncanny": "Жуткое", "The Perils of Obedience": "Опасности подчинения", "The Man Who Mistook His Wife for a Hat": "Человек, который принял жену за шляпу", "Why Bother?": "Зачем беспокоиться?", "Consider the Lobster": "Посмотрите на омара", "Pain Won’t Kill You": "Боль вас не убьёт", "The Tell-Tale Heart": "Сердце-обличитель", "The Yellow Wallpaper": "Жёлтые обои", "The Monkey’s Paw": "Обезьянья лапка", "The Celebrated Jumping Frog of Calaveras County": "Знаменитая скачущая лягушка из Калавераса", "The Ransom of Red Chief": "Вождь краснокожих", "The Open Window": "Открытое окно", "Misery": "Тоска", "The Happy Prince": "Счастливый принц", "The Gift of the Magi": "Дары волхвов", "An Occurrence at Owl Creek Bridge": "Случай на мосту через Совиный ручей", "The Most Dangerous Game": "Самая опасная дичь", "The Circular Ruins": "В кругу развалин", "The Library of Babel": "Вавилонская библиотека", "The Garden of Forking Paths": "Сад расходящихся тропок", "Funes the Memorious": "Фунес, чудо памяти", "The Aleph": "Алеф", "The Lake Isle of Innisfree": "Остров Иннисфри", "“Hope” is the thing with feathers": "«Надежда» — штучка с перьями", "Stopping by Woods on a Snowy Evening": "Остановившись у леса снежным вечером", "Kubla Khan": "Кубла Хан", "The Raven": "Ворон", "The Listeners": "Слушатели", "Ozymandias": "Озимандия", "Ulysses": "Улисс", "Invictus": "Непокорённый", "Sonnet 18": "Сонет 18", "She Walks in Beauty": "Она идёт во всей красе", "How Do I Love Thee?": "Как я тебя люблю?", "Drinking Wine, No. 5": "За вином (№ 5)", "Deer Park": "Оленья засека", "Quiet Night Thought": "Думы тихой ночью", "Silentium!": "Silentium!", "The Sail": "Парус", "A Cloud in Trousers": "Облако в штанах", "I Loved You": "Я вас любил", "Prelude to Water Melody": "На мотив «Шуйдяо гэтоу»", "Saying Goodbye to Cambridge Again": "Снова прощаюсь с Кембриджем", "Night, Street, Lamp, Drugstore": "Ночь, улица, фонарь, аптека", "Spring View": "Весенний пейзаж", "Lot’s Wife": "Лотова жена", "Of Studies": "О занятиях науками", "Of Truth": "Об истине", "That to Philosophize Is to Learn to Die": "О том, что философствовать — это значит учиться умирать", "Of Cannibals": "О каннибалах", "What Is Enlightenment?": "Ответ на вопрос: что такое Просвещение?", "Circles": "Круги", "A Free Man’s Worship": "Поклонение свободного человека", "Shooting an Elephant": "Как я стрелял в слона", "Why I Write": "Почему я пишу", "A Room of One’s Own": "Своя комната", "In Praise of Idleness": "Похвала праздности", "Tradition and the Individual Talent": "Традиция и индивидуальный талант", "Against Interpretation": "Против интерпретации", "Nature": "Природа", "The Fall of the House of Usher": "Падение дома Ашеров", "The Masque of the Red Death": "Маска Красной смерти", "The Nose": "Нос", "Bartleby, the Scrivener": "Писец Бартлби", "A Hunger Artist": "Голодарь", "A Country Doctor": "Сельский врач", "The Canterville Ghost": "Кентервильское привидение", "The Death of a Government Clerk": "Смерть чиновника", "A Chameleon": "Хамелеон", "The Lady with the Dog": "Дама с собачкой", "The Nightingale and the Rose": "Соловей и роза", "The Last Leaf": "Последний лист", "The Cask of Amontillado": "Бочонок амонтильядо", "To Build a Fire": "Костёр", "Ode to a Nightingale": "Ода соловью", "To Autumn": "К осени", "I Wandered Lonely as a Cloud": "Нарциссы", "I Go Out on the Road Alone": "Выхожу один я на дорогу", "The Tyger": "Тигр", "The Second Coming": "Второе пришествие", "The Demons": "Бесы", "If—": "Если", "The Prophet": "Пророк", "O Captain! My Captain!": "О капитан! Мой капитан!", "A Red, Red Rose": "Любовь, как роза", "Annabel Lee": "Аннабель Ли", "Sonnet 116": "Сонет 116", "Bright Star": "Яркая звезда"};
+const alt=x=>{const v=x&&(opt.t==='+ Russian'?['ru',RU[x.t]]:opt.t==='+ Original'&&ORIG[x.t]);return v&&v[1]!==x.t?`<span class="alt" role="button" tabindex="0" lang="${v[0]}">${v[1]}</span>`:''};
 const NAME={e:'Essay',s:'Short story',p:'Poem'};
 const era=x=>x.y<1800?'Before 1800':x.y<1900?'1800s':x.y<2000?'1900s':'2000s';
 let log={};try{log=JSON.parse(localStorage.getItem('n3'))||{}}catch(e){}
@@ -191,10 +274,14 @@ const $=id=>document.getElementById(id);
 let busy=false,shown=key(new Date());
 function reel(el,opts,final,card){return new Promise(done=>{
 if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent=final;return done()}
-let i=0;const step=()=>{const last=++i>=10;el.textContent=last?final:opts[i%opts.length];
-const g=document.createElement('div');g.className='ghost';card.append(g);const s=i%2?1:-1;
-g.animate([{transform:'none'},{transform:`translate(${s*34}px,-38px) rotate(${s*7}deg)`,opacity:0}],{duration:280,easing:'ease-out'}).onfinish=()=>g.remove();
-if(last)setTimeout(done,350);else setTimeout(step,70+i*i*2)};step()})}
+card.classList.add('rolling');
+const face=word=>{const g=document.createElement('div');g.className='ghost';g.textContent=word;card.append(g);return g};
+let i=0;const step=()=>{
+if(i<11){const s=i%2?1:-1,word=opts[i%opts.length];
+face(word).animate([{transform:'none',zIndex:1},{transform:`translate(${s*30}%,-22px) rotate(${s*9}deg)`,zIndex:1,offset:.45},{transform:`translate(${s*24}%,-6px) rotate(${s*6}deg)`,zIndex:-1,offset:.55},{transform:'translate(0,10px) scale(.95)',zIndex:-1}],{duration:260+i*14,easing:'cubic-bezier(.3,.1,.3,1)'}).onfinish=e=>e.target.effect.target.remove();
+setTimeout(step,75+i*i*1.6);i++}
+else{el.textContent=final;const g=face(final);
+g.animate([{transform:'translateY(-48px) rotate(-4deg) scale(1.05)'},{transform:'translateY(5px) rotate(.6deg)',offset:.65},{transform:'translateY(-2px)',offset:.85},{transform:'none'}],{duration:380,easing:'ease-out'}).onfinish=()=>setTimeout(()=>{g.remove();card.classList.remove('rolling');done()},140)}};step()})}
 async function spin(k){
 if(busy)return;busy=true;
 const day=shown,d=log[day]||{};
@@ -212,7 +299,7 @@ await reel(title,(left.length>1?left:pool).map(x=>x.t),pick.t,card);
 d[k]={t:pick.t,done:false};log[day]=d;save();busy=false;draw()}
 function draw(){
 shown=key(new Date());
-$('date').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
+$('date').textContent=new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
 const d=log[shown]||{};
 $('count').textContent=Object.values(d).filter(v=>v.done).length+' of 3 read';
 $('tonight').innerHTML=Object.keys(NAME).map(k=>{const v=d[k],x=v&&find(k,v.t);
@@ -221,14 +308,21 @@ return `<section class="card"><h2>${NAME[k]}</h2><p class="call"><span>No. ${x?S
 function tick(k,on,day){if(busy)return draw();log[day||shown][k].done=on;save();draw()}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!busy)draw()});
 let cur='e';
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('’',"'");
+function backup(){const s=JSON.stringify({log,opt});$('bk').value=s;const fail=()=>{$('bk').select();toast('Select all and copy the text')};
+navigator.clipboard?navigator.clipboard.writeText(s).then(()=>toast('Copied'),fail):fail()}
+function restore(){let b;try{b=JSON.parse($('bk').value);if(!b||typeof b.log!=='object'||!b.log)throw 0}catch(e){return toast('That isn’t a backup')}
+for(const[day,v]of Object.entries(b.log)){if(!/^\d{4}-\d\d-\d\d$/.test(day)||!v)continue;for(const k of['e','s','p']){const n=v[k],o=(log[day]||{})[k];if(n&&find(k,n.t)&&!(o&&o.done&&!n.done))(log[day]=log[day]||{})[k]={t:n.t,done:!!n.done}}}
+const o=b.opt||{};if(ACC[o.a])opt.a=o.a;if(o.b in BASE)opt.b=o.b;if(['Round','Sharp'].includes(o.c))opt.c=o.c;if(['One title','+ Russian','+ Original'].includes(o.t))opt.t=o.t;save();setOpt('a',opt.a);toast('Restored')}
 function view(n){if(busy)return;['tonight','lib','cal','opt'].forEach((id,i)=>$(id).hidden=i!==n);['nt','nl','nc','no'].forEach((id,i)=>$(id).setAttribute('aria-pressed',i===n));if(n===1)list();if(n===2)calendar();if(n===3)options()}
 const ACC={Orange:'#ee5f27',Red:'#f0605a',Yellow:'#f2b90c',Green:'#4cb87a',Blue:'#5a9df0',Pink:'#ee82b0'};
 const BASE={Auto:null,Grey:['#e6e6e6','#f2f2f0','#111','#666','#b8bcc0'],Cream:['#e9e0c9','#f6efdc','#1d1a14','#6b6250','#c4b99c'],Mint:['#d5e2da','#e8f1eb','#10201a','#50655b','#a9bfb2'],Night:['#111','#1c1c1c','#eee','#999','#444'],Navy:['#10182b','#19233b','#e8ecf5','#96a0b8','#384668']};
-let opt={a:'Orange',b:'Auto',c:'Round',t:'English'};try{Object.assign(opt,JSON.parse(localStorage.getItem('n3opt')))}catch(e){}
-function paint(){document.documentElement.toggleAttribute('data-sharp',opt.c==='Sharp');const s=document.documentElement.style;s.setProperty('--or',ACC[opt.a]||ACC.Orange);['--bg','--card','--fg','--mut','--line'].forEach((v,i)=>BASE[opt.b]?s.setProperty(v,BASE[opt.b][i]):s.removeProperty(v))}
-function setOpt(k,v){opt[k]=v;try{localStorage.setItem('n3opt',JSON.stringify(opt))}catch(e){}paint();options();draw()}
+let opt={a:'Orange',b:'Auto',c:'Round',t:'One title'};try{Object.assign(opt,JSON.parse(localStorage.getItem('n3opt')))}catch(e){}
+function paint(){requestAnimationFrame(()=>document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim());if(!['+ Russian','+ Original'].includes(opt.t))opt.t='One title';delete opt.l;document.documentElement.toggleAttribute('data-sharp',opt.c==='Sharp');const s=document.documentElement.style;s.setProperty('--or',ACC[opt.a]||ACC.Orange);['--bg','--card','--fg','--mut','--line'].forEach((v,i)=>BASE[opt.b]?s.setProperty(v,BASE[opt.b][i]):s.removeProperty(v))}
+function chrome_(){document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()}
+function setOpt(k,v){opt[k]=v;try{localStorage.setItem('n3opt',JSON.stringify(opt))}catch(e){}paint();chrome_();options();draw()}
 function options(){const grp=(title,k,set,col)=>`<p class="lab">${title}</p><div class="sw">`+Object.keys(set).map(n=>`<button aria-pressed="${opt[k]===n}" onclick="setOpt('${k}','${n}')"><i style="background:${col(n)}"></i>${n}</button>`).join('')+'</div>';
-$('opt').innerHTML=grp('Highlight','a',ACC,n=>ACC[n])+grp('Corners','c',{Round:1,Sharp:1},n=>'var(--card)')+grp('Titles','t',{'English':1,'+ Russian':1,'+ Original':1},n=>'var(--card)')+grp('Base','b',BASE,n=>BASE[n]?BASE[n][0]:'linear-gradient(90deg,#e6e6e6 50%,#111 50%)')}
+$('opt').innerHTML='<h3>Visuals</h3>'+grp('Highlight','a',ACC,n=>ACC[n])+grp('Base','b',BASE,n=>BASE[n]?BASE[n][0]:'linear-gradient(90deg,#e6e6e6 50%,#111 50%)')+grp('Corners','c',{Round:1,Sharp:1},n=>'var(--card)')+'<h3>Reading</h3>'+grp('Titles','t',{'One title':1,'+ Russian':1,'+ Original':1},n=>'var(--card)');$('opt').insertAdjacentHTML('beforeend','<h3>Data</h3><p class="lab">Backup</p><div class="sw"><button onclick="backup()">Copy backup</button><button onclick="restore()">Restore</button></div><textarea id="bk" aria-label="Backup text" placeholder="Paste a backup here to restore it"></textarea>')}
 let month=new Date();month.setDate(1);
 function turn(n){month.setMonth(month.getMonth()+n);calendar()}
 function calendar(){const y=month.getFullYear(),m=month.getMonth(),lead=new Date(y,m,1).getDay(),len=new Date(y,m+1,0).getDate(),today=key(new Date());
@@ -236,11 +330,24 @@ let c='<i></i>'.repeat(lead);
 for(let n=1;n<=len;n++){const k=key(new Date(y,m,n)),done=Object.values(log[k]||{}).filter(v=>v.done).length;
 c+=`<span class="${done===3?'full':done?'part':''} ${k===today?'now':''}" aria-label="${k}: ${done} of 3 read">${n}</span>`}
 c+='<i></i>'.repeat((7-(lead+len)%7)%7);
-$('cal').innerHTML=`<div class="wall"><div class="mon"><button onclick="turn(-1)" aria-label="Previous month">‹</button><b>${month.toLocaleDateString(undefined,{month:'long',year:'numeric'})}</b><button onclick="turn(1)" aria-label="Next month">›</button></div><div class="grid">${[...'SMTWTFS'].map(d=>`<em>${d}</em>`).join('')}${c}</div></div><p class="key"><s class="full"></s>All three <s class="part"></s>One or two <s class="now"></s>Today</p>`}
-paint();
+$('cal').innerHTML=`<div class="wall"><div class="mon"><button onclick="turn(-1)" aria-label="Previous month">‹</button><b>${month.toLocaleDateString('en-US',{month:'long',year:'numeric'})}</b><button onclick="turn(1)" aria-label="Next month">›</button></div><div class="grid">${[...'SMTWTFS'].map(d=>`<em>${d}</em>`).join('')}${c}</div></div><p class="key"><s class="full"></s>All three <s class="part"></s>One or two <s class="now"></s>Today</p>`}
+paint();chrome_();
 function types(k){cur=k;$('tabs').innerHTML=Object.keys(NAME).map(t=>`<button aria-pressed="${t===k}" onclick="types('${t}')">${t==='s'?'Stories':NAME[t]+'s'}</button>`).join('');
-$('fg').innerHTML='<option value="">All tags</option>'+[...new Set(LIB[k].map(x=>x.g))].sort().map(g=>`<option>${g}</option>`).join('');list()}
+$('fg').innerHTML='<option value="">All tags</option>'+[...new Set(LIB[k].map(x=>x.g))].sort().map(g=>`<option value="${g}">${g}</option>`).join('');list()}
 function list(){const read=Object.values(log).map(v=>v[cur]&&v[cur].done&&v[cur].t);
-$('list').innerHTML=LIB[cur].map((x,i)=>({...x,n:i+1})).filter(x=>(!$('fg').value||x.g===$('fg').value)&&(!$('fe').value||era(x)===$('fe').value)&&(!$('fr').value||read.includes(x.t)===($('fr').value==='1'))).map(x=>`<details name="row"><summary><i class="${read.includes(x.t)?'r':''}"></i><span>${String(x.n).padStart(3,'0')}</span><span>${x.t}${alt(x)}</span></summary><div>${x.a}<br>${x.y} / ${x.g}<br>${link(x)}</div></details>`).join('')||'<p style="padding:10px">Nothing matches these filters.</p>'}
+$('list').innerHTML=LIB[cur].map((x,i)=>({...x,n:i+1})).filter(x=>(!$('fg').value||x.g===$('fg').value)&&(!$('fe').value||era(x)===$('fe').value)&&(!$('fr').value||read.includes(x.t)===($('fr').value==='1'))&&(!$('find').value.trim()||norm([x.t,x.a,RU[x.t],ORIG[x.t]&&ORIG[x.t][1]].join(' ')).includes(norm($('find').value.trim())))).map(x=>`<details name="row"><summary><i class="${read.includes(x.t)?'r':''}"></i><span>${String(x.n).padStart(3,'0')}</span><span>${x.t}<small class="au">${x.a}</small></span></summary><div>${alt(x)}${x.y} / ${x.g}<br>${link(x)}</div></details>`).join('')||'<p style="padding:10px">Nothing matches these filters.</p>'}
 types('e');view(0);draw();
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),1600)}
+function copy(e){const a=e.target.closest('.alt');if(!a)return;e.preventDefault();e.stopPropagation();
+const ok=()=>toast('Copied'),no=()=>toast('Couldn’t copy');
+navigator.clipboard?navigator.clipboard.writeText(a.textContent).then(ok,no):no()}
+document.addEventListener('click',copy,true);
+document.addEventListener('keydown',e=>{if(e.key==='Enter')copy(e)});
+if('serviceWorker' in navigator&&!/claude/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
+function shape(t){const w=t.offsetWidth,y=t.offsetHeight,p=t.querySelector('svg path');if(!w||!p)return;
+const x=1-36/(y-9),r=w-x;p.setAttribute('d',document.documentElement.hasAttribute('data-sharp')?`M${1-48/(y-1)} ${y+4}L13 1H${w-13}L${w-1+48/(y-1)} ${y+4}`:`M${x} ${y+4}L10 9Q12.5 1 21 1H${w-21}Q${w-12.5} 1 ${w-10} 9L${r} ${y+4}`)}
+const sizes=new ResizeObserver(es=>es.forEach(e=>shape(e.target)));
+function dress(){document.querySelectorAll('#tabs button,.card h2').forEach(t=>{if(!t.querySelector('svg')){t.insertAdjacentHTML('beforeend','<svg aria-hidden="true"><path/></svg>');sizes.observe(t)}shape(t)})}
+new MutationObserver(m=>{if(m.some(x=>x.type==='attributes'||[...x.addedNodes].some(n=>n.nodeName!=='path')))dress()}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['data-sharp']});
+dress();
 </script></body></html>
